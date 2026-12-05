@@ -31,7 +31,7 @@ serde_norway = "0.9"
 regex = "1"
 directories = "6"
 dotenvy = "0.15"
-notify = "8"
+notify = "9"
 clap = { version = "4", features = ["derive"] }
 tokio = { version = "1", features = [
     "rt-multi-thread",
