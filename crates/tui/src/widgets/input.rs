@@ -131,6 +131,7 @@ impl Input {
                     return InputAction::Consumed;
                 }
                 self.delete_selection();
+                self.anchor = None;
                 self.value.insert(self.cursor, c);
                 self.cursor += c.len_utf8();
                 InputAction::Changed
@@ -574,6 +575,17 @@ mod tests {
         );
         assert_eq!(input.value(), "aXbc");
         assert_eq!(input.cursor(), 2);
+    }
+
+    #[test]
+    fn typing_after_selecting_an_empty_input_preserves_the_first_character() {
+        let mut input = Input::new();
+        input.select_all();
+        let uuid = "01a25555-f6d7-ae50-27fd-1eb4d0d9495";
+        for character in uuid.chars() {
+            input.handle_key(key(KeyCode::Char(character)));
+        }
+        assert_eq!(input.value(), uuid);
     }
 
     #[test]
